@@ -1,0 +1,222 @@
+ScreenManager:
+    MenuScreen:
+    PdfreaderScreen:
+
+<MenuScreen>:
+    name: "menu"
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: 2
+        # ------------------------------------------------ Top App Bar
+        MDTopAppBar:
+            type: "small"
+            size_hint_x: 1
+            type: "small"
+            theme_bg_color: "Custom"
+            md_bg_color: "#398503"
+            pos_hint: {"center_x": .5, "center_y": .5}
+            MDTopAppBarLeadingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "menu"
+                    theme_icon_color: "Custom"
+                    icon_color_color: "#ffffff"
+                    on_release: nav_drawer.set_state("toggle") # 메뉴 불러오기
+            MDTopAppBarTitle:
+                id: menu_top
+                markup: True
+                text: ""
+                theme_text_color: "Custom"
+                text_color: "white"
+                pos_hint: {"center_x": .5}
+            MDTopAppBarTrailingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "calendar"
+                    theme_icon_color: "Custom"
+                    icon_color_color: "#ffffff"
+                    on_release: app.show_date_picker()
+                MDActionTopAppBarButton:
+                    icon: "dots-vertical"
+                    theme_icon_color: "Custom"
+                    icon_color_color: "#ffffff"
+                    on_release: app.info_popup()
+        # ---------------------------------------------------- Screen Contents
+        MDScreen:
+            md_bg_color: self.theme_cls.backgroundColor
+            MDNavigationLayout:
+                # -------------------------------------------- Screen Manager
+                MDScreenManager:
+                    MDScreen:
+                        name: "menu_screen"
+                        Image:
+                            id: menu_screen_img
+                            source: ""
+                # -------------------------------------------- Navigation Drawer
+                MDNavigationDrawer:
+                    id: nav_drawer
+                    # anchor: "right"
+                    radius: 0, dp(16), dp(16), 0
+                    MDNavigationDrawerMenu:
+                        MDNavigationDrawerLabel:
+                            markup: True
+                            text: "[font=KoPubBatangMedium]波州廉家 菊坡公派 家乘譜[/font]"
+                        MDNavigationDrawerItem:
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "menu"
+                            MDNavigationDrawerItemLeadingIcon:
+                                icon: "account"
+                            MDNavigationDrawerItemText:
+                                markup: True
+                                text: "[font=KoPubBatangMedium]족보 이야기[/font]"
+                            MDNavigationDrawerItemTrailingText:
+                                text: "14"
+                        MDNavigationDrawerDivider:
+                        MDNavigationDrawerItem:
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "menu"
+                            MDNavigationDrawerItemLeadingIcon:
+                                icon: "account"
+                            MDNavigationDrawerItemText:
+                                markup: True
+                                text: "[font=KoPubBatangMedium]파주 염가의 유래와 내력[/font]"
+                            MDNavigationDrawerItemTrailingText:
+                                text: "20"
+                        MDNavigationDrawerDivider:
+                        MDNavigationDrawerItem:
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "menu"
+                            MDNavigationDrawerItemLeadingIcon:
+                                icon: "account"
+                            MDNavigationDrawerItemText:
+                                markup: True
+                                text: "[font=KoPubBatangMedium]강화 사단 및 중시조 신도비[/font]"
+                            MDNavigationDrawerItemTrailingText:
+                                text: "24"
+                        MDNavigationDrawerDivider:
+                        MDNavigationDrawerItem:
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "menu"
+                            MDNavigationDrawerItemLeadingIcon:
+                                icon: "account"
+                            MDNavigationDrawerItemText:
+                                markup: True
+                                text: "[font=KoPubBatangMedium]공민왕이 그린 염제신 영정[/font]"
+                            MDNavigationDrawerItemTrailingText:
+                                text: "24"
+                        MDNavigationDrawerDivider:
+                        MDNavigationDrawerItem:
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "menu"
+                            MDNavigationDrawerItemLeadingIcon:
+                                icon: "account"
+                            MDNavigationDrawerItemText:
+                                markup: True
+                                text: "[font=KoPubBatangMedium]고려사 기록 염제신(廉悌臣)[/font]"
+                            MDNavigationDrawerItemTrailingText:
+                                text: "24"
+                        MDNavigationDrawerDivider:
+                        MDNavigationDrawerItem:
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "pdfreader"
+                            MDNavigationDrawerItemLeadingIcon:
+                                icon: "account"
+                            MDNavigationDrawerItemText:
+                                markup: True
+                                text: "[font=KoPubBatangMedium]국파공파 가승보 전체보기[/font]"
+                            MDNavigationDrawerItemTrailingText:
+                                text: "24"
+                        MDNavigationDrawerDivider:
+                        MDNavigationDrawerItem:
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "menu"
+                            MDNavigationDrawerItemLeadingIcon:
+                                icon: "account"
+                            MDNavigationDrawerItemText:
+                                markup: True
+                                text: "[font=KoPubBatangMedium]판서공파(判書公派)에 대하여[/font]"
+                            MDNavigationDrawerItemTrailingText:
+                                text: "24"
+                        MDNavigationDrawerDivider:
+        # ------------------------------------------------ Bottom Toolbar
+        MDBottomAppBar:
+            theme_bg_color: "Custom"
+            md_bg_color: "#398503"
+            MDActionBottomAppBarButton:
+                icon:"arrow-left"
+                theme_icon_color: "Custom"
+                icon_color_color: "#ffffff"
+                pos_hint: { 'right': 0.1 }
+                on_release:
+                    root.manager.transition.direction = "right"
+                    root.manager.current = "menu"
+            MDFabBottomAppBarButton:
+                icon: "home"
+                on_release:
+                    root.manager.transition.direction = "right"
+                    root.manager.current = "menu"
+
+<PDFReaderScreen>:
+    on_enter: app.progress_msg()                           # 위젯 생성 자동 실행
+    on_enter: self.pdf_display()                           # 위젯 생성 자동 실행
+    name: "pdfreader"
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: 2
+        MDTopAppBar:
+            type: "small"
+            size_hint_x: 1
+            theme_bg_color: "Custom"
+            md_bg_color: "#398503"
+            pos_hint: {"center_x": .5, "center_y": .5}
+            MDTopAppBarLeadingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "home"
+                    theme_icon_color: "Custom"
+                    icon_color_color: "#ffffff"
+                    on_release:
+                        root.manager.transition.direction = "right"
+                        root.manager.current = "menu"
+            MDTopAppBarTitle:
+                id: pdfreader_top
+                markup: True
+                text: ""
+                theme_text_color: "Custom"
+                text_color: "white"
+                pos_hint: {"center_x": .5}
+            MDTopAppBarTrailingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "dots-vertical"
+                    pos_hint: {"center_x": 1, "center_y": .5}
+                    theme_icon_color: "Custom"
+                    icon_color_color: "#ffffff"
+        # ------------------------------------------------ PDF Reader Contents
+        MDScrollView:
+            id: pdfreader_image
+            scroll_type: ['bars', 'content']
+            bar_width: 10
+            do_scroll_x: False
+            do_scroll_y: True
+        # ------------------------------------------------ Bottom Toolbar
+        MDBottomAppBar:
+            theme_bg_color: "Custom"
+            md_bg_color: "#398503"
+            MDActionBottomAppBarButton:
+                icon:"arrow-left"
+                theme_icon_color: "Custom"
+                icon_color_color: "#ffffff"
+                pos_hint: { 'right': 0.1 }
+                on_release:
+                    root.manager.transition.direction = "right"
+                    root.manager.current = "menu"
+            MDFabBottomAppBarButton:
+                icon: "home"
+                on_release:
+                    root.manager.transition.direction = "right"
+                    root.manager.current = "menu"
+    

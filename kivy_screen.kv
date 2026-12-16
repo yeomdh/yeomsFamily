@@ -1,0 +1,51 @@
+ScreenManager:
+    TestScreen:
+
+<TestScreen>:
+    # on_enter: self.test_display()
+    name: "test"
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: 2
+        # ------------------------------------------------ Top Toolbar
+        MDTopAppBar:
+            type: "small"
+            theme_bg_color: "Custom"
+            md_bg_color: "#d40d06"
+            MDTopAppBarTitle:
+                id: test_top
+                markup: True
+                text: ""
+                theme_text_color: "Custom"
+                text_color: "white"
+        # ------------------------------------------------ Story Screen Contents
+        BoxLayout:
+            orientation: 'vertical'
+            Image:
+                id: test_img
+                source:""
+                size: (.1, .1)                             # 가로 세로 크기를 100분율(%)로 지정
+                size_hint_x: None                          # size 보다 우선하며, 
+                width: 400                                 # 지정하지 않으면 width를 정할 수 있다.
+                size_hint_y: None
+                height: 300
+                pos_hint: {"center_x": .5, "center_y": .5}
+            Label:
+                text: "Layout"
+        # ------------------------------------------------ Bottom Toolbar
+        MDBottomAppBar:
+            theme_bg_color: "Custom"
+            md_bg_color: "#d40d06"
+            MDActionBottomAppBarButton:
+                icon:"arrow-left"
+                theme_icon_color: "Custom"
+                icon_color_color: "#ffffff"
+                pos_hint: { 'right': 0.15 }
+                on_release:
+                    root.manager.transition.direction = "right"
+                    root.manager.current = "menu"
+            MDFabBottomAppBarButton:
+                icon: "home"
+                on_release:
+                    root.manager.transition.direction = "right"
+                    root.manager.current = "menu"
